@@ -1,0 +1,1286 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>تطبيقي</title>
+
+    <style>
+        * {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #06130c;
+  color: white;
+  text-align: center;
+}
+
+.hero {
+  padding: 55px 20px;
+  background:
+    linear-gradient(
+      135deg,
+      #006233,
+      #07140d 50%,
+      #d21034
+    );
+}
+
+.flag {
+  font-size: 75px;
+}
+
+.hero h1 {
+  font-size: 45px;
+  margin: 15px 0;
+}
+
+.hero p {
+  font-size: 20px;
+}
+
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: #020805;
+  padding: 12px;
+  box-shadow: 0 3px 15px #0008;
+}
+
+button {
+  border: none;
+  border-radius: 10px;
+  padding: 12px 18px;
+  margin: 5px;
+  background: #006233;
+  color: white;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+button:hover {
+  background: #d21034;
+  transform: scale(1.04);
+}
+
+main {
+  max-width: 1150px;
+  margin: auto;
+  padding: 20px;
+}
+
+.section {
+  min-height: 550px;
+  padding: 40px 10px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.welcome {
+  font-size: 19px;
+  line-height: 1.8;
+}
+
+.cards {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-top: 35px;
+}
+
+.card {
+  width: 260px;
+  padding: 30px;
+  background: #10251a;
+  border-radius: 20px;
+  box-shadow: 0 8px 25px #0008;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-7px);
+}
+
+.card span {
+  font-size: 55px;
+}
+
+.card h3 {
+  color: #e9c46a;
+}
+
+.filters,
+.kit-filters {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 30px 0;
+}
+
+input,
+select {
+  padding: 14px;
+  border-radius: 10px;
+  border: none;
+  font-size: 16px;
+  min-width: 220px;
+}
+
+.players-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fit, minmax(230px, 1fr));
+  gap: 20px;
+  margin-top: 25px;
+}
+
+.player-card {
+  background: #10251a;
+  padding: 20px;
+  border-radius: 18px;
+  transition: 0.2s;
+}
+
+.player-card:hover {
+  transform: translateY(-6px);
+}
+
+.player-avatar {
+  height: 170px;
+  background: #06130c;
+  border-radius: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 70px;
+}
+
+.player-card h3 {
+  color: #e9c46a;
+  font-size: 21px;
+}
+
+.profile {
+  max-width: 750px;
+  margin: 35px auto;
+  padding: 30px;
+  background: #10251a;
+  border-radius: 20px;
+  text-align: right;
+  box-shadow: 0 8px 25px #0008;
+}
+
+.profile h2 {
+  color: #e9c46a;
+  text-align: center;
+}
+
+.legends-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fit, minmax(250px, 1fr));
+  gap: 25px;
+  margin-top: 30px;
+}
+
+.legend-box {
+  background: #10251a;
+  padding: 25px;
+  border-radius: 20px;
+  box-shadow: 0 8px 25px #0008;
+  transition: 0.2s;
+}
+
+.legend-box:hover {
+  transform: translateY(-6px);
+}
+
+.legend-photo {
+  width: 170px;
+  height: 170px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 4px solid #e9c46a;
+}
+
+.legend-placeholder {
+  width: 170px;
+  height: 170px;
+  margin: auto;
+  border-radius: 50%;
+  background: #06130c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 65px;
+}
+
+.legend-box h2 {
+  color: #e9c46a;
+}
+
+.kit-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fit, minmax(250px, 1fr));
+  gap: 25px;
+  margin-top: 30px;
+}
+
+.kit {
+  background: #10251a;
+  padding: 25px;
+  border-radius: 20px;
+  box-shadow: 0 8px 25px #0008;
+  transition: 0.2s;
+}
+
+.kit:hover {
+  transform: translateY(-6px);
+}
+
+.kit-placeholder {
+  height: 280px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 100px;
+  background: #06130c;
+  border-radius: 15px;
+}
+
+.kit h3 {
+  color: #e9c46a;
+  font-size: 21px;
+}
+
+footer {
+  padding: 40px;
+  background: #020805;
+  margin-top: 50px;
+}
+
+footer h2 {
+  color: #e9c46a;
+}
+
+@media (max-width: 600px) {
+
+  .hero h1 {
+    font-size: 30px;
+  }
+
+  nav button {
+    width: 90%;
+  }
+
+  .card {
+    width: 90%;
+  }
+
+  input,
+  select {
+    width: 90%;
+  }
+}
+    </style>
+</head>
+
+<body>
+
+ <div class="app">
+
+  <header class="hero">
+    <div class="flag">🇩🇿</div>
+    <h1>DZ FOOTBALL HISTORY</h1>
+    <p>تاريخ كرة القدم الجزائرية من 1962 إلى 2025</p>
+  </header>
+
+  <nav>
+    <button onclick="showSection('home')">🏠 الرئيسية</button>
+    <button onclick="showSection('players')">👤 اللاعبون</button>
+    <button onclick="showSection('legends')">⭐ الأساطير</button>
+    <button onclick="showSection('kits')">👕 القمصان</button>
+    <button onclick="showSection('trophies')">🏆 البطولات</button>
+  </nav>
+
+  <main>
+
+    <!-- الرئيسية -->
+    <section id="home" class="section">
+
+      <h2>🇩🇿 مرحبًا بك في DZ FOOTBALL HISTORY</h2>
+
+      <p class="welcome">
+        موقع لتاريخ المنتخب الجزائري وأبرز لاعبيه
+        وأساطيره وقمصانه وبطولاته.
+      </p>
+
+      <div class="cards">
+
+        <div class="card" onclick="showSection('players')">
+          <span>👤</span>
+          <h3>اللاعبون</h3>
+          <p>تصفح اللاعبين وابحث عن أي اسم.</p>
+        </div>
+
+        <div class="card" onclick="showSection('legends')">
+          <span>⭐</span>
+          <h3>الأساطير</h3>
+          <p>تعرف على أشهر أساطير الجزائر.</p>
+        </div>
+
+        <div class="card" onclick="showSection('kits')">
+          <span>👕</span>
+          <h3>القمصان</h3>
+          <p>رحلة قمصان الخضر عبر التاريخ.</p>
+        </div>
+
+        <div class="card" onclick="showSection('trophies')">
+          <span>🏆</span>
+          <h3>البطولات</h3>
+          <p>أهم إنجازات المنتخب الجزائري.</p>
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- اللاعبون -->
+    <section id="players" class="section hidden">
+
+      <h2>👤 لاعبو المنتخب الجزائري</h2>
+
+      <div class="filters">
+
+        <input
+          id="search"
+          type="text"
+          placeholder="🔎 ابحث عن لاعب..."
+        >
+
+        <select id="sortPlayers">
+          <option value="caps">🏟️ الأكثر مباريات</option>
+          <option value="goals">⚽ الأكثر أهدافًا</option>
+          <option value="name">🔤 حسب الاسم</option>
+        </select>
+
+      </div>
+
+      <div id="playerCount"></div>
+
+      <div id="playersGrid" class="players-grid"></div>
+
+      <div id="profile" class="profile hidden"></div>
+
+    </section>
+
+
+    <!-- الأساطير -->
+    <section id="legends" class="section hidden">
+
+      <h2>⭐ أساطير الجزائر</h2>
+
+      <p class="welcome">
+        أبرز النجوم الذين تركوا بصمتهم في تاريخ الكرة الجزائرية.
+      </p>
+
+      <div id="legendsList" class="legends-grid"></div>
+
+    </section>
+
+
+    <!-- القمصان -->
+    <section id="kits" class="section hidden">
+
+      <h2>👕 قمصان الجزائر عبر التاريخ</h2>
+
+      <p class="welcome">
+        رحلة قمصان المنتخب الجزائري عبر الأجيال.
+      </p>
+
+      <div class="kit-filters">
+
+        <input
+          id="kitSearch"
+          type="text"
+          placeholder="🔎 ابحث عن سنة أو بطولة..."
+        >
+
+        <select id="kitEra">
+          <option value="all">📅 كل الفترات</option>
+          <option value="1960">1960–1979</option>
+          <option value="1980">1980–1999</option>
+          <option value="2000">2000–2009</option>
+          <option value="2010">2010–2019</option>
+          <option value="2020">2020–2026</option>
+        </select>
+
+      </div>
+
+      <div id="kitsGrid" class="kit-grid"></div>
+
+    </section>
+
+
+    <!-- البطولات -->
+    <section id="trophies" class="section hidden">
+
+      <h2>🏆 بطولات وإنجازات الجزائر</h2>
+
+      <div class="cards">
+
+        <div class="card">
+          <span>🏆</span>
+          <h3>كأس أمم إفريقيا 1990</h3>
+          <p>أول لقب إفريقي للجزائر.</p>
+        </div>
+
+        <div class="card">
+          <span>🏆</span>
+          <h3>كأس أمم إفريقيا 2019</h3>
+          <p>الجزائر بطلة إفريقيا في مصر.</p>
+        </div>
+
+        <div class="card">
+          <span>🌍</span>
+          <h3>كأس العالم 1982</h3>
+          <p>مشاركة تاريخية للمنتخب الجزائري.</p>
+        </div>
+
+        <div class="card">
+          <span>🌍</span>
+          <h3>كأس العالم 2014</h3>
+          <p>الوصول إلى دور الـ16.</p>
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <footer>
+    <h2>🇩🇿 DZ FOOTBALL HISTORY</h2>
+    <p>مشروع تاريخ كرة القدم الجزائرية</p>
+  </footer>
+
+</div>
+    // ===============================
+// 🇩🇿 لاعبو المنتخب
+// ===============================
+
+const players = [
+  {name:"عيسى ماندي", caps:116, goals:7, years:"2014–2026"},
+  {name:"رياض محرز", caps:112, goals:37, years:"2014–2026"},
+  {name:"إسلام سليماني", caps:105, goals:46, years:"2012–2025"},
+  {name:"لخضر بلومي", caps:100, goals:28, years:"1978–1989"},
+  {name:"رايس مبولحي", caps:96, goals:0, years:"2010–2022"},
+  {name:"بغداد بونجاح", caps:86, goals:35, years:"2014–2026"},
+  {name:"رابح ماجر", caps:86, goals:28, years:"1978–1992"},
+  {name:"سفيان فيغولي", caps:83, goals:19, years:"2012–2024"},
+  {name:"بلال دزيري", caps:81, goals:9, years:"1992–2005"},
+  {name:"رامي بن سبعيني", caps:80, goals:9, years:"2017–2026"},
+  {name:"عبد الحفيظ تاسفاوت", caps:80, goals:36, years:"1990–2002"},
+  {name:"جمال مناد", caps:79, goals:25, years:"1980–1995"},
+  {name:"مجيد مفتاح", caps:77, goals:4, years:"1989–2002"},
+  {name:"محمود قندوز", caps:74, goals:4, years:"1977–1986"},
+  {name:"ياسين براهيمي", caps:72, goals:15, years:"2013–2026"},
+  {name:"مجيد بوقرة", caps:70, goals:4, years:"2004–2015"},
+  {name:"صالح عصاد", caps:68, goals:15, years:"1977–1989"},
+  {name:"فوضيل مغارية", caps:68, goals:0, years:"1984–1992"},
+  {name:"يزيد منصوري", caps:67, goals:0, years:"2001–2010"},
+  {name:"موسى صايب", caps:65, goals:6, years:"1989–2001"},
+  {name:"علي فرقاني", caps:64, goals:5, years:"1973–1986"},
+  {name:"رفيق صايفي", caps:64, goals:18, years:"1998–2010"},
+  {name:"مهدي سرباح", caps:62, goals:0, years:"1975–1986"},
+  {name:"عدلان قديورة", caps:62, goals:2, years:"2010–2022"},
+  {name:"محمد خذير", caps:62, goals:0, years:"1972–1980"},
+  {name:"كارل مجاني", caps:62, goals:4, years:"2010–2018"},
+  {name:"كريم زياني", caps:62, goals:5, years:"2003–2011"},
+  {name:"يوسف بلايلي", caps:59, goals:10, years:"2015–2025"},
+  {name:"نبيل بن طالب", caps:59, goals:6, years:"2014–2025"},
+  {name:"إسماعيل بن ناصر", caps:57, goals:3, years:"2016–2026"},
+  {name:"هلال العربي سوداني", caps:56, goals:24, years:"2011–2021"},
+  {name:"حسين ياحي", caps:56, goals:8, years:"1982–1988"},
+  {name:"يوسف عطال", caps:55, goals:2, years:"2017–2025"},
+  {name:"نذير بلحاج", caps:54, goals:4, years:"2004–2011"},
+  {name:"الطاهر شريف الوزاني", caps:54, goals:0, years:"1984–1996"},
+  {name:"عنتر يحيى", caps:52, goals:5, years:"2004–2012"},
+  {name:"تاج بن سحاولة", caps:50, goals:19, years:"1979–1986"},
+  {name:"لونيس قواوي", caps:49, goals:0, years:"2001–2010"},
+  {name:"مصطفى كويسي", caps:49, goals:3, years:"1976–1984"},
+  {name:"شعبان مرزقان", caps:49, goals:3, years:"1978–1988"},
+  {name:"رامز زروقي", caps:49, goals:3, years:"2021–2026"},
+  {name:"علي بن شيخ", caps:48, goals:7, years:"1976–1985"},
+  {name:"عمر بتروني", caps:48, goals:8, years:"1968–1978"},
+  {name:"سليمان رحو", caps:48, goals:0, years:"1998–2010"},
+  {name:"مولاي حدو", caps:46, goals:1, years:"1998–2004"},
+  {name:"ميلود هدفي", caps:46, goals:1, years:"1968–1979"},
+  {name:"محمد قاسي سعيد", caps:46, goals:0, years:"1980–1988"},
+  {name:"سفير تايدر", caps:46, goals:5, years:"2013–2019"},
+  {name:"ناصر دريد", caps:44, goals:0, years:"1982–1988"},
+  {name:"مهدي لاسن", caps:44, goals:0, years:"2010–2015"},
+  {name:"محمد الأمين عمورة", caps:43, goals:19, years:"2021–2026"},
+  {name:"رفيق حليش", caps:41, goals:3, years:"2008–2019"},
+  {name:"سعيد بن رحمة", caps:40, goals:4, years:"2015–2025"},
+  {name:"حسن لالماس", caps:40, goals:14, years:"1963–1974"},
+  {name:"طارق لعزيزي", caps:39, goals:2, years:"1990–1997"},
+  {name:"محمد شايب", caps:38, goals:0, years:"1981–1988"},
+  {name:"نصر الدين كراوش", caps:38, goals:3, years:"1999–2005"},
+  {name:"فوزي غلام", caps:36, goals:5, years:"2013–2017"},
+  {name:"رزقي عمروش", caps:34, goals:2, years:"1992–2000"},
+  {name:"علي عطوي", caps:34, goals:0, years:"1965–1971"},
+  {name:"ناصر بويش", caps:34, goals:5, years:"1981–1986"},
+  {name:"جمال مصباح", caps:34, goals:1, years:"2010–2017"},
+  {name:"عبد المالك علي مسعود", caps:33, goals:1, years:"1974–1978"},
+  {name:"رفيق جبور", caps:33, goals:5, years:"2006–2014"},
+  {name:"بوزيد محيوز", caps:33, goals:0, years:"1971–1981"},
+  {name:"عبد العزيز صفصافي", caps:33, goals:3, years:"1972–1980"},
+  {name:"جمال الدين بن العمري", caps:32, goals:1, years:"2018–2022"},
+  {name:"هشام بوداوي", caps:32, goals:0, years:"2018–2026"},
+  {name:"عمر بلاتوي", caps:31, goals:1, years:"1989–1995"},
+  {name:"علي دحلب", caps:31, goals:2, years:"1983–1999"},
+  {name:"كريم مطمور", caps:31, goals:2, years:"2007–2012"},
+  {name:"هشام مزاير", caps:31, goals:0, years:"1998–2006"},
+  {name:"آدم وناس", caps:31, goals:5, years:"2017–2025"},
+  {name:"عبد الحميد صالحي", caps:31, goals:1, years:"1965–1975"},
+  {name:"منير زغدود", caps:31, goals:0, years:"1995–2004"},
+  {name:"عبد القادر حر", caps:30, goals:2, years:"1978–1982"},
+  {name:"نور الدين قريشي", caps:30, goals:2, years:"1980–1986"},
+  {name:"معمر ماموني", caps:30, goals:2, years:"1999–2005"},
+  {name:"بن فرحات الطاهر", caps:30, goals:1, years:"1968–1974"},
+ {name:"سيد أحمد زروقي", caps:30, goals:2, years:"1993–1997"}
+];
+
+
+// ===============================
+// ⭐ الأساطير
+// ===============================
+
+const legends = [
+
+  {
+    name:"رابح ماجر",
+    position:"مهاجم",
+    period:"1978–1992",
+    caps:86,
+    goals:28,
+    image:"",
+    trophies:[
+      "🏆 كأس أمم إفريقيا 1990",
+      "🏆 كأس أوروبا 1987 مع بورتو"
+    ],
+    career:
+      "أحد أشهر نجوم كرة القدم الجزائرية، وقاد المنتخب في جيل الثمانينيات."
+  },
+
+  {
+    name:"لخضر بلومي",
+    position:"وسط هجومي",
+    period:"1978–1989",
+    caps:100,
+    goals:28,
+    image:"",
+    trophies:[
+      "🏆 كأس أمم إفريقيا 1990"
+    ],
+    career:
+      "أحد أعظم لاعبي الجزائر وصاحب مهارات فنية استثنائية."
+  },
+
+  {
+    name:"صالح عصاد",
+    position:"جناح",
+    period:"1977–1989",
+    caps:68,
+    goals:15,
+    image:"",
+    trophies:[
+      "🏆 كأس أمم إفريقيا 1990"
+    ],
+    career:
+      "من نجوم الجيل الذهبي للمنتخب الجزائري في الثمانينيات."
+  },
+
+  {
+    name:"علي بن شيخ",
+    position:"وسط",
+    period:"1973–1986",
+    caps:64,
+    goals:5,
+    image:"",
+    trophies:[],
+    career:
+      "من أبرز لاعبي الجزائر في السبعينيات والثمانينيات."
+  },
+
+  {
+    name:"حسن لالماس",
+    position:"مهاجم",
+    period:"1963–1974",
+    caps:40,
+    goals:14,
+    image:"",
+    trophies:[],
+    career:
+      "أحد رموز الجيل الأول لكرة القدم الجزائرية بعد الاستقلال."
+  },
+
+  {
+    name:"رشيد مخلوفي",
+    position:"مهاجم",
+    period:"الستينيات",
+    caps:10,
+    goals:5,
+    image:"",
+    trophies:[
+      "🇩🇿 فريق جبهة التحرير الوطني"
+    ],
+    career:
+      "أحد أهم رموز الكرة الجزائرية التاريخية."
+  },
+
+  {
+    name:"جمال مناد",
+    position:"مهاجم",
+    period:"1980–1995",
+    caps:79,
+    goals:25,
+    image:"",
+    trophies:[
+      "🏆 كأس أمم إفريقيا 1990"
+    ],
+    career:
+      "مهاجم بارز من الجيل الذهبي للمنتخب."
+  },
+
+  {
+    name:"رياض محرز",
+    position:"جناح",
+    period:"2014–2026",
+    caps:112,
+    goals:37,
+    image:"",
+    trophies:[
+      "🏆 كأس أمم إفريقيا 2019"
+    ],
+    career:
+      "قائد وأحد أبرز نجوم الجيل الحديث."
+  },
+
+  {
+    name:"إسلام سليماني",
+    position:"مهاجم",
+    period:"2012–2025",
+    caps:105,
+    goals:46,
+    image:"",
+    trophies:[
+      "🏆 كأس أمم إفريقيا 2019"
+    ],
+    career:
+      "من أبرز هدافي المنتخب الجزائري عبر تاريخه."
+  },
+
+  {
+    name:"ياسين براهيمي",
+    position:"جناح",
+    period:"2013–2026",
+    caps:72,
+    goals:15,
+    image:"",
+    trophies:[
+      "🏆 كأس أمم إفريقيا 2019"
+    ],
+    career:
+      "لاعب مهاري من الجيل الحديث."
+  },
+
+  {
+    name:"يوسف بلايلي",
+    position:"جناح",
+    period:"2015–2025",
+    caps:59,
+    goals:10,
+    image:"",
+    trophies:[
+      "🏆 كأس أمم إفريقيا 2019"
+    ],
+    career:
+      "أحد لاعبي الجيل الذي توج بكأس أمم إفريقيا 2019."
+  }
+
+];
+
+
+// ===============================
+// 👕 القمصان
+// ===============================
+
+const kits = [
+
+  {
+    year:1962,
+    era:"1960",
+    name:"قميص الجزائر التاريخي",
+    tournament:"بدايات المنتخب بعد الاستقلال"
+  },
+
+  {
+    year:1968,
+    era:"1960",
+    name:"قميص الجزائر 1968",
+    tournament:"كأس أمم إفريقيا"
+  },
+
+  {
+    year:1982,
+    era:"1980",
+    name:"قميص جيل 1982",
+    tournament:"كأس العالم 1982"
+  },
+
+  {
+    year:1986,
+    era:"1980",
+    name:"قميص جيل 1986",
+    tournament:"كأس العالم 1986"
+  },
+
+  {
+    year:1990,
+    era:"1990",
+    name:"قميص أبطال إفريقيا",
+    tournament:"كأس أمم إفريقيا 1990"
+  },
+
+  {
+    year:2002,
+    era:"2000",
+    name:"قميص الجزائر 2002",
+    tournament:"الجيل الحديث"
+  },
+
+  {
+    year:2010,
+    era:"2010",
+    name:"قميص الجزائر 2010",
+    tournament:"كأس العالم 2010"
+  },
+
+  {
+    year:2014,
+    era:"2010",
+    name:"قميص الجزائر 2014",
+    tournament:"كأس العالم 2014"
+  },
+
+  {
+    year:2019,
+    era:"2010",
+    name:"قميص أبطال إفريقيا 2019",
+    tournament:"كأس أمم إفريقيا 2019"
+  },
+
+  {
+    year:2021,
+    era:"2020",
+    name:"قميص الجزائر 2021",
+    tournament:"الجيل الحديث"
+  },
+
+  {
+    year:2022,
+    era:"2020",
+    name:"قميص الجزائر 2022",
+    tournament:"الجيل الحديث"
+  },
+
+  {
+    year:2024,
+    era:"2020",
+    name:"قميص الجزائر 2024",
+    tournament:"الجيل الحديث"
+  },
+
+  {
+    year:2026,
+    era:"2020",
+    name:"قميص الجزائر 2026",
+    tournament:"الجيل الحالي"
+  }
+
+];
+
+
+// ===============================
+// 🧭 التنقل
+// ===============================
+
+function showSection(id) {
+
+  document
+    .querySelectorAll(".section")
+    .forEach(section => {
+      section.classList.add("hidden");
+    });
+
+  const section =
+    document.getElementById(id);
+
+  if (section) {
+    section.classList.remove("hidden");
+  }
+
+  window.scrollTo({
+    top:0,
+    behavior:"smooth"
+  });
+
+  if (id === "players") {
+    displayPlayers(players);
+  }
+
+  if (id === "legends") {
+    displayLegends();
+  }
+
+  if (id === "kits") {
+    displayKits(kits);
+  }
+}
+
+
+// ===============================
+// 👤 اللاعبين
+// ===============================
+
+function displayPlayers(list) {
+
+  const grid =
+    document.getElementById("playersGrid");
+
+  const count =
+    document.getElementById("playerCount");
+
+  grid.innerHTML = "";
+
+  count.textContent =
+    "🇩🇿 عدد اللاعبين المعروضين: " +
+    list.length;
+
+  list.forEach((player,index) => {
+
+    grid.innerHTML += `
+
+      <div class="player-card">
+
+        <div class="player-avatar">
+          🇩🇿⚽
+        </div>
+
+        <h3>
+          ${player.name}
+        </h3>
+
+        <p>
+          📅 ${player.years}
+        </p>
+
+        <p>
+          🏟️ ${player.caps} مباراة
+        </p>
+
+        <p>
+          ⚽ ${player.goals} هدف
+        </p>
+
+        <button onclick="showPlayer(${index})">
+          📖 الملف الكامل
+        </button>
+
+      </div>
+
+    `;
+
+  });
+}
+
+
+function showPlayer(index) {
+
+  const player =
+    players[index];
+
+  const profile =
+    document.getElementById("profile");
+
+  profile.classList.remove("hidden");
+
+  profile.innerHTML = `
+
+    <h2>🇩🇿 ${player.name}</h2>
+
+    <h3>📊 الإحصائيات الدولية</h3>
+
+    <p>
+      📅 الفترة:
+      ${player.years}
+    </p>
+
+    <p>
+      🏟️ المباريات:
+      ${player.caps}
+    </p>
+
+    <p>
+      ⚽ الأهداف:
+      ${player.goals}
+    </p>
+
+    <button onclick="
+      document
+      .getElementById('profile')
+      .classList.add('hidden')
+    ">
+      ❌ إغلاق
+    </button>
+
+  `;
+
+  profile.scrollIntoView({
+    behavior:"smooth"
+  });
+}
+
+
+function filterPlayers() {
+
+  const search =
+    document
+      .getElementById("search")
+      .value
+      .toLowerCase()
+      .trim();
+
+  let result =
+    players.filter(player =>
+      player.name
+      .toLowerCase()
+      .includes(search)
+    );
+
+  const sort =
+    document.getElementById("sortPlayers").value;
+
+  if (sort === "caps") {
+    result.sort((a,b) =>
+      b.caps - a.caps
+    );
+  }
+
+  if (sort === "goals") {
+    result.sort((a,b) =>
+      b.goals - a.goals
+    );
+  }
+
+  if (sort === "name") {
+    result.sort((a,b) =>
+      a.name.localeCompare(b.name)
+    );
+  }
+
+  displayPlayers(result);
+}
+
+
+document
+  .getElementById("search")
+  .addEventListener(
+    "input",
+    filterPlayers
+  );
+
+document
+  .getElementById("sortPlayers")
+  .addEventListener(
+    "change",
+    filterPlayers
+  );
+
+
+// ===============================
+// ⭐ الأساطير
+// ===============================
+
+function displayLegends() {
+
+  const box =
+    document.getElementById("legendsList");
+
+  box.innerHTML = "";
+
+  legends.forEach((legend,index) => {
+
+    const photo =
+      legend.image
+      ?
+      `
+      <img
+        class="legend-photo"
+        src="${legend.image}"
+        alt="${legend.name}"
+      >
+      `
+      :
+      `
+      <div class="legend-placeholder">
+        🇩🇿
+      </div>
+      `;
+
+    box.innerHTML += `
+
+      <div class="legend-box">
+
+        ${photo}
+
+        <h2>
+          ⭐ ${legend.name}
+        </h2>
+
+        <p>
+          ⚽ ${legend.position}
+        </p>
+
+        <p>
+          📅 ${legend.period}
+        </p>
+
+        <p>
+          🏟️ ${legend.caps} مباراة
+        </p>
+
+        <p>
+          ⚽ ${legend.goals} هدف
+        </p>
+
+        <button onclick="showLegend(${index})">
+          📖 الملف الكامل
+        </button>
+
+      </div>
+
+    `;
+
+  });
+}
+
+
+function showLegend(index) {
+
+  const legend =
+    legends[index];
+
+  const profile =
+    document.getElementById("profile");
+
+  const trophies =
+    legend.trophies
+      .map(item =>
+        `<li>${item}</li>`
+      )
+      .join("");
+
+  profile.classList.remove("hidden");
+
+  profile.innerHTML = `
+
+    <div style="text-align:center">
+
+      <div class="legend-placeholder">
+        🇩🇿
+      </div>
+
+      <h2>
+        ⭐ ${legend.name}
+      </h2>
+
+      <p>
+        ⚽ المركز:
+        ${legend.position}
+      </p>
+
+      <p>
+        📅 الفترة:
+        ${legend.period}
+      </p>
+
+      <hr>
+
+      <h3>📊 الإحصائيات</h3>
+
+      <p>
+        🏟️ المباريات:
+        ${legend.caps}
+      </p>
+
+      <p>
+        ⚽ الأهداف:
+        ${legend.goals}
+      </p>
+
+      <hr>
+
+      <h3>🏆 البطولات والإنجازات</h3>
+
+      <ul style="text-align:right">
+        ${trophies}
+      </ul>
+
+      <hr>
+
+      <h3>📖 المسيرة</h3>
+
+      <p style="line-height:2">
+        ${legend.career}
+      </p>
+
+      <button onclick="
+        document
+        .getElementById('profile')
+        .classList.add('hidden')
+      ">
+        ❌ إغلاق
+      </button>
+
+    </div>
+
+  `;
+
+  profile.scrollIntoView({
+    behavior:"smooth"
+  });
+}
+
+
+// ===============================
+// 👕 القمصان
+// ===============================
+
+function displayKits(list) {
+
+  const grid =
+    document.getElementById("kitsGrid");
+
+  grid.innerHTML = "";
+
+  list.forEach(kit => {
+
+    grid.innerHTML += `
+
+      <div class="kit">
+
+        <div class="kit-placeholder">
+          👕🇩🇿
+        </div>
+
+        <h3>
+          ${kit.name}
+        </h3>
+
+        <p>
+          📅 السنة:
+          ${kit.year}
+        </p>
+
+        <p>
+          🏆 ${kit.tournament}
+        </p>
+
+      </div>
+
+    `;
+
+  });
+}
+
+
+function filterKits() {
+
+  const search =
+    document
+      .getElementById("kitSearch")
+      .value
+      .toLowerCase()
+      .trim();
+
+  const era =
+    document
+      .getElementById("kitEra")
+      .value;
+
+  const result =
+    kits.filter(kit => {
+
+      const searchOK =
+        kit.name
+          .toLowerCase()
+          .includes(search) ||
+
+        kit.tournament
+          .toLowerCase()
+          .includes(search) ||
+
+        kit.year
+          .toString()
+          .includes(search);
+
+      const eraOK =
+        era === "all" ||
+        kit.era === era;
+
+      return searchOK && eraOK;
+
+    });
+
+  displayKits(result);
+}
+
+
+document
+  .getElementById("kitSearch")
+  .addEventListener(
+    "input",
+    filterKits
+  );
+
+document
+  .getElementById("kitEra")
+  .addEventListener(
+    "change",
+    filterKits
+  );
+
+
+// ===============================
+// 🚀 تشغيل الموقع
+// ===============================
+
+displayPlayers(players);
+displayLegends();
+displayKits(kits);
+</body>
+</html>
